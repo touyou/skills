@@ -4,7 +4,7 @@ description: 新しい Apple プラットフォームのアプリ（iOS / iPadOS
 license: MIT
 metadata:
   author: touyou
-  version: "0.10.0"
+  version: "0.10.1"
 ---
 
 # apple-app-setup
