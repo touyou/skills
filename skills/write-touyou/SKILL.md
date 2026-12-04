@@ -4,7 +4,7 @@ description: touyouさん（藤井さん）名義の日本語記事・ブログ�
 license: MIT
 metadata:
   author: touyou
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # touyouさん名義で文章を書く（AI臭を出さずに）
@@ -17,7 +17,7 @@ touyouさん名義で新しい文章を書くときは、AIが無意識に出す
 
 ## 積極的に使う表現（touyouさんの肉声）
 
-語彙（一人称・文末・口語的な副詞・柔らかい指示語と動詞・カッコ書き・接続詞）と個人辞書は、校正と共有の [`../proofread-touyou/references/voice.md`](../proofread-touyou/references/voice.md) にある。書く前に読み、生成では**デフォルトで使う**語彙として扱う。「寄せない先」の列の言い方には硬化させない。
+語彙（一人称・文末・口語的な副詞・柔らかい指示語と動詞・カッコ書き・接続詞）と個人辞書は、校正と共有の [`../proofread-touyou/references/voice.md`](../proofread-touyou/references/voice.md) にある。書く前に読み、生成では**デフォルトで使う**語彙として扱う。量は AI 以前の頻度を目安にし、好みの語だからと増やさない（voice.md）。「寄せない先」の列の言い方には硬化させない。
 
 文の長さも肉声のうち。
 
