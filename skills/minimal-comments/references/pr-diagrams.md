@@ -9,7 +9,7 @@
 | 状態が変わる（購入、同期、画面の状態） | `stateDiagram-v2` | 状態と遷移。増えた遷移と、入れなくなった状態 |
 | 構造・依存の向きが変わる（モジュール追加、責務の移動） | `flowchart`（変更前 / 変更後の 2 つの `subgraph`） | 箱と矢印の向き |
 | 保存データの形が変わる（マイグレーション、キャッシュ） | `erDiagram` か `flowchart` | 増えた / 消えた欄、古いデータがどう読まれるか |
-| 複数の経路への影響（Web / iOS / Android / MCP） | 表（Mermaid ではなく Markdown の表） | 経路ごとの前後の振る舞い |
+| 複数の経路への影響（Web / iOS / Android / MCP） | `sequenceDiagram`（経路ごとの participant）+ 補足の Markdown の表 | 図で呼び順、表で経路ごとの前後の振る舞い |
 
 ## ひな形
 
