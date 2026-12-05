@@ -17,7 +17,7 @@ touyou 個人の Agent Skills 集。**Claude Code** と **OpenAI Codex** の両�
 /plugin install security-pack@touyou-skills   # 定期の脆弱性チェックを環境に合わせて設定
 /plugin install perf-pack@touyou-skills       # 計測にもとづく性能改善のループ
 /plugin install apple-app-pack@touyou-skills  # Apple プラットフォームのアプリの立ち上げ
-/plugin install design-pack@touyou-skills     # 画面の設計ルールとデザインの改善点探し
+/plugin install design-pack@touyou-skills     # 画面の設計・レビュー（レイアウトで説明する）
 ```
 
 プラグインは目的別に分かれているので、必要なものだけ入れて OK。
@@ -52,7 +52,6 @@ Codex 側はプラグインを 1 つ (`touyou-skills`) に集約してあり、�
 | `perf-pack` | `touyou-skills` | [`autonomous-perf-loop`](./skills/autonomous-perf-loop/SKILL.md) | 性能改善を「点数を決める → 1 つだけ変える → 計測 → 採用か差し戻し」のループで長時間まわす。整合性チェックに落ちたら 0 点、計測は本番以外、採用前にセキュリティだけのレビュー |
 | `apple-app-pack` | `touyou-skills` | [`apple-app-setup`](./skills/apple-app-setup/SKILL.md) | 新しい Apple プラットフォームのアプリを App Intents 中心設計で立ち上げる。構想の聞き取り、App Intents の設計、ひな形の書き出し、エージェント向けの規約、検証と配信の段取りまで |
 | `design-pack` | `touyou-skills` | [`layout-first-ui`](./skills/layout-first-ui/SKILL.md) | 画面を作る・直す・レビューするときに、説明文ではなく並び・見出し・件数・状態の印で伝えるデザインルールを当てる。4 原則の実装の形と兆候、面の塗り分けと色の意味、使わない形、機械 → 4 原則 → 実画面の確かめ方 |
-| `design-pack` | `touyou-skills` | [`design-review`](./skills/design-review/SKILL.md) | アプリ・Web・ウィジェット・アイコン・LP・ストア画像を実画面で見て、デザイン全般の改善点（階層・余白・文字・色・一貫性・状態・端末ごとの合い方・AI っぽい見た目）を根拠と直し方つきで洗い出す |
 
 各スキルは [Agent Skills 仕様](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) に準拠した `SKILL.md` を持つ。呼び出しの言い回しは各 `SKILL.md` の description に、手順と判断基準は本文にある。
 
@@ -61,7 +60,6 @@ Codex 側はプラグインを 1 つ (`touyou-skills`) に集約してあり、�
 - 最小限の文章校正は `proofread-touyou`、新規執筆・大幅なリライトは `write-touyou`。
 - 新規 PR レビューと修正は `pr-review-loop`、過去の指摘への対応確認は `review-followup`、bot PR の一括判定は `ai-bot-pr-review`。
 - 複数視点の独立レビューは `parallel-review-harness`、数値の採点・比較は `code-quality-scorer`。
-- デザインの改善点を全般に探すのは `design-review`、画面を作る・直すときのルールは `layout-first-ui`。
 
 PR・チケット系の既存 `.claude/<skill>.local.md` は Claude Code / Codex 共通で使う。設定の完全版は各スキルの `references/configuration.md`、実行判断は `SKILL.md` を正本とする。投稿・push・マージ等はユーザーの依頼で許可された範囲に従い、設定例だけで権限を広げない。
 
