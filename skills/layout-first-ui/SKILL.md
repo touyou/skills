@@ -106,3 +106,4 @@ metadata:
 
 - 文章の口調・言い回しの AI 臭の校正 → `proofread-touyou` / `write-touyou`
 - Apple プラットフォームのアクセシビリティの詳細 → `apple-accessibility`
+- 面（アイコン・LP・ストア画像を含む）をまたいだデザイン全般の改善点探し → `design-review`
