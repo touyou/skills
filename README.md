@@ -44,6 +44,7 @@ Codex 側はプラグインを 1 つ (`touyou-skills`) に集約してあり、�
 | `dev-flow-pack` | `touyou-skills` | [`parallel-review-harness`](./skills/parallel-review-harness/SKILL.md) | 任意のレビュー観点を N 個の独立レビューアに割り当てて並列レビュー。実行環境を自己診断して二系統クロス / 単系統並列 / 逐次マルチパスに自動フォールバック |
 | `dev-flow-pack` | `touyou-skills` | [`ticket-implementation`](./skills/ticket-implementation/SKILL.md) | Notion / Linear / GitHub Issue / Plain text のチケットから実装 → テスト → PR 作成まで一気通貫 |
 | `dev-flow-pack` | `touyou-skills` | [`fresh-session-e2e`](./skills/fresh-session-e2e/SKILL.md) | 配布物の初回導入を、空ディレクトリ + 会話を継承しない別プロセス + 固定プロンプトで検証する。スキルやルール文書は、文書だけで完遂できるかの使い勝手テストも行う |
+| `dev-flow-pack` | `touyou-skills` | [`minimal-comments`](./skills/minimal-comments/SKILL.md) | コードにはなるべくコメントを書かず、名前・型・構造・テストで読ませる。持ち主が自分でレビューすべき PR を判定し、その PR の本文に変更の仕組みを Mermaid で図解する |
 | `a11y-pack` | `touyou-skills` | [`apple-accessibility`](./skills/apple-accessibility/SKILL.md) | SwiftUI / UIKit のアクセシビリティ実装・レビュー。HIG の Vision / Mobility / Cognitive / Hearing / Speech チェックリストと実装パターン集 |
 | `meta-pack` | `touyou-skills` | [`harness-intake`](./skills/harness-intake/SKILL.md) | 実プロジェクトで磨いた AI エージェントハーネスの汎用パターンを、touyou/skills への GitHub Issue として起票する |
 | `meta-pack` | `touyou-skills` | [`retrospective`](./skills/retrospective/SKILL.md) | セッション失敗と PR 指摘の「繰り返し」を掘り起こし、AGENTS.md / スキル / memory への恒久ルール候補として提示する |
@@ -60,6 +61,7 @@ Codex 側はプラグインを 1 つ (`touyou-skills`) に集約してあり、�
 - 最小限の文章校正は `proofread-touyou`、新規執筆・大幅なリライトは `write-touyou`。
 - 新規 PR レビューと修正は `pr-review-loop`、過去の指摘への対応確認は `review-followup`、bot PR の一括判定は `ai-bot-pr-review`。
 - 複数視点の独立レビューは `parallel-review-harness`、数値の採点・比較は `code-quality-scorer`。
+- コードを書く・PR を作るときのコメントの既定と、本人レビュー向け PR の判定・図解は `minimal-comments`。
 
 PR・チケット系の既存 `.claude/<skill>.local.md` は Claude Code / Codex 共通で使う。設定の完全版は各スキルの `references/configuration.md`、実行判断は `SKILL.md` を正本とする。投稿・push・マージ等はユーザーの依頼で許可された範囲に従い、設定例だけで権限を広げない。
 
