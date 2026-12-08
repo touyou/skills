@@ -47,7 +47,7 @@ Codex 側はプラグインを 1 つ (`touyou-skills`) に集約してあり、�
 | `dev-flow-pack` | `touyou-skills` | [`minimal-comments`](./skills/minimal-comments/SKILL.md) | コードにはなるべくコメントを書かず、名前・型・構造・テストで読ませる。持ち主が自分でレビューすべき PR を判定し、その PR の本文に変更の仕組みを Mermaid で図解する |
 | `a11y-pack` | `touyou-skills` | [`apple-accessibility`](./skills/apple-accessibility/SKILL.md) | SwiftUI / UIKit のアクセシビリティ実装・レビュー。HIG の Vision / Mobility / Cognitive / Hearing / Speech チェックリストと実装パターン集 |
 | `meta-pack` | `touyou-skills` | [`harness-intake`](./skills/harness-intake/SKILL.md) | 実プロジェクトで磨いた AI エージェントハーネスの汎用パターンを、touyou/skills への GitHub Issue として起票する |
-| `meta-pack` | `touyou-skills` | [`retrospective`](./skills/retrospective/SKILL.md) | セッション失敗と PR 指摘の「繰り返し」を掘り起こし、AGENTS.md / スキル / memory への恒久ルール候補として提示する |
+| `meta-pack` | `touyou-skills` | [`retrospective`](./skills/retrospective/SKILL.md) | セッション失敗と PR 指摘の「繰り返し」と、やりすぎを生むルールを掘り起こし、AGENTS.md / スキル / memory に足す・直す・外す候補として提示する |
 | `store-pack` | `touyou-skills` | [`store-screenshot-composer`](./skills/store-screenshot-composer/SKILL.md) | 撮影済みのスクショに見出し・背景・端末の枠・拡大カードを付けて、App Store / Google Play 用の画像を JSON 設定から全ロケール・全サイズ一括で作る |
 | `security-pack` | `touyou-skills` | [`security-watch-setup`](./skills/security-watch-setup/SKILL.md) | 自分の PC と手元のリポジトリに対する定期の脆弱性チェックを、エージェント・OS・シェル・PR を出してよい範囲に合わせて組み立て、定期タスク / launchd / cron などに登録する |
 | `perf-pack` | `touyou-skills` | [`autonomous-perf-loop`](./skills/autonomous-perf-loop/SKILL.md) | 性能改善を「点数を決める → 1 つだけ変える → 計測 → 採用か差し戻し」のループで長時間まわす。整合性チェックに落ちたら 0 点、計測は本番以外、採用前にセキュリティだけのレビュー |
