@@ -199,6 +199,8 @@ def score_one_commit(repo, sha, date_iso, profile, out_dir, skip_install,
     warnings = []
     tier1_data = None
     tier3_data = None
+    # mktemp は名前を決めてから作るまでに他者が同じ名前を置けるので、専用のディレクトリを作って中に置く
+    tmp_dir = Path(tempfile.mkdtemp(prefix=f"_scorer_{sha[:8]}_"))
     try:
         if not skip_install:
             install_cmd, install_cwd = detect_install_cmd(wt_dir, profile)
@@ -215,9 +217,7 @@ def score_one_commit(repo, sha, date_iso, profile, out_dir, skip_install,
             else:
                 warnings.append(f"no install command configured for profile {profile}; skipping install")
 
-        # mktemp は名前を決めてから作るまでに他者が同じ名前を置けるので、専用のディレクトリを作って中に置く
-        out_dir = Path(tempfile.mkdtemp(prefix=f"_scorer_{sha[:8]}_"))
-        t1_path = out_dir / "tier1.json"
+        t1_path = tmp_dir / "tier1.json"
         tier1_data, err = run_helper(
             SCRIPT_DIR / pcfg["tier1_script"],
             wt_dir, t1_path, timeout=pcfg["tier1_timeout"],
@@ -226,7 +226,7 @@ def score_one_commit(repo, sha, date_iso, profile, out_dir, skip_install,
         if err:
             warnings.append(err)
 
-        t3_path = out_dir / "tier3.json"
+        t3_path = tmp_dir / "tier3.json"
         tier3_data, err = run_helper(
             SCRIPT_DIR / pcfg["tier3_script"],
             wt_dir, t3_path, timeout=180,
@@ -235,8 +235,8 @@ def score_one_commit(repo, sha, date_iso, profile, out_dir, skip_install,
         if err:
             warnings.append(err)
 
-        shutil.rmtree(out_dir, ignore_errors=True)
     finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
         # Always remove the worktree (this is safe even if `git worktree add` partially failed)
         git(["worktree", "remove", "--force", str(wt_dir)], cwd=repo)
 
