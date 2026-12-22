@@ -67,7 +67,7 @@ Also review the ledger's decisions against these questions, and name the ones th
 
 Report every candidate, including low-confidence ones. For each: the evidence (numbers, file:line),
 the expected effect on the score, a confidence label (high/medium/low), and whether it touches
-security-sensitive areas (auth, per-user data, caching of responses). Do not modify files. Keep it concise.
+security-sensitive areas (auth, per-user data, caching of responses). Do not modify files.
 ```
 
 戻ってきた案は全部読み、台帳の「次の周の候補」に確度の順で並べる。確度の低い案も消さない。

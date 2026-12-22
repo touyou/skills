@@ -178,9 +178,9 @@ def build_prompt(rubric_text, sample_files, dimension, repo):
     parts = [
         f"You are evaluating the **{dimension}** of a codebase using the rubric below.",
         "",
-        "Read the rubric carefully. Then read each sample file. Output your judgment "
-        "as a single JSON object on the LAST line of your response. Do NOT wrap the "
-        "JSON in code fences. Do NOT add prose after the JSON.",
+        "Read the rubric, then each sample file. Output your judgment as a single "
+        "JSON object on the last line of your response, without code fences and "
+        "with nothing after it, because the parser reads only that line.",
         "",
         "## Required output schema",
         "```",

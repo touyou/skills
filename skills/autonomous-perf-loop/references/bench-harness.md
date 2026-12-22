@@ -249,7 +249,7 @@ still pass while responses are wrong, empty, stale, or visible to the wrong user
 suspended rows, per-user responses, error pages that return 200, and where the script sends requests.
 
 Report every finding, including low-confidence ones, with file:line, a concrete scenario, and a
-confidence label (high/medium/low). Keep it concise.
+confidence label (high/medium/low).
 ```
 
 指摘は全部読む。直すか、直さない理由を手順書に書く。確度の低い指摘も捨てない。

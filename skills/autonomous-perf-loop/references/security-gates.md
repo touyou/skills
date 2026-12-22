@@ -119,7 +119,7 @@ module-level caches surviving sign-out or a workspace switch>
 
 Report each finding with file:line, a concrete failure scenario, and a confidence label
 (high/medium/low). Include low-confidence ones too. If you find nothing, say so plainly and list
-what you checked. Keep the report concise.
+what you checked.
 ```
 
 確度の低い指摘も全部出させ、捨てずに扱う。扱いは確度で決まり、変更を書いた側が「問題ない」と判断して消すことはしない。
