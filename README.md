@@ -16,7 +16,7 @@ touyou 個人の Agent Skills 集。**Claude Code** と **OpenAI Codex** の両�
 /plugin install store-pack@touyou-skills      # ストア画像（スクショに見出し・背景・枠）
 /plugin install security-pack@touyou-skills   # 定期の脆弱性チェックを環境に合わせて設定
 /plugin install perf-pack@touyou-skills       # 計測にもとづく性能改善のループ
-/plugin install apple-app-pack@touyou-skills  # Apple プラットフォームのアプリの立ち上げ
+/plugin install apple-app-pack@touyou-skills  # Apple プラットフォームのアプリの立ち上げ・macOS への移植
 /plugin install design-pack@touyou-skills     # 画面の設計・レビュー（レイアウトで説明する）
 ```
 
@@ -52,6 +52,7 @@ Codex 側はプラグインを 1 つ (`touyou-skills`) に集約してあり、�
 | `security-pack` | `touyou-skills` | [`security-watch-setup`](./skills/security-watch-setup/SKILL.md) | 自分の PC と手元のリポジトリに対する定期の脆弱性チェックを、エージェント・OS・シェル・PR を出してよい範囲に合わせて組み立て、定期タスク / launchd / cron などに登録する |
 | `perf-pack` | `touyou-skills` | [`autonomous-perf-loop`](./skills/autonomous-perf-loop/SKILL.md) | 性能改善を「点数を決める → 1 つだけ変える → 計測 → 採用か差し戻し」のループで長時間まわす。整合性チェックに落ちたら 0 点、計測は本番以外、採用前にセキュリティだけのレビュー |
 | `apple-app-pack` | `touyou-skills` | [`apple-app-setup`](./skills/apple-app-setup/SKILL.md) | 新しい Apple プラットフォームのアプリを App Intents 中心設計で立ち上げる。構想の聞き取り、App Intents の設計、ひな形の書き出し、エージェント向けの規約、検証と配信の段取りまで |
+| `apple-app-pack` | `touyou-skills` | [`ios-to-macos-port`](./skills/ios-to-macos-port/SKILL.md) | 既にある iOS の SwiftUI アプリを、ネイティブの macOS アプリとしても出せるようにする。共通コードの分け方、タッチ前提の画面をマウス・キーボード・複数ウィンドウに直す決め方、症状から引ける落とし穴、iOS を変えていないことの確かめ方 |
 | `design-pack` | `touyou-skills` | [`layout-first-ui`](./skills/layout-first-ui/SKILL.md) | 画面を作る・直す・レビューするときに、説明文ではなく並び・見出し・件数・状態の印で伝えるデザインルールを当てる。4 原則の実装の形と兆候、画面の言葉（用語・見出し・ボタン名）、読み込みと状態の見せ方、面の塗り分けと色の意味、改善点にするか好みに回すかの条件、装飾（影・色）を残すか外すかの条件、避けたい形とその理由、機械 → 4 原則 → 実画面の確かめ方、作り直すときの進め方 |
 
 各スキルは [Agent Skills 仕様](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) に準拠した `SKILL.md` を持つ。呼び出しの言い回しは各 `SKILL.md` の description に、手順と判断基準は本文にある。
@@ -61,6 +62,7 @@ Codex 側はプラグインを 1 つ (`touyou-skills`) に集約してあり、�
 - 最小限の文章校正は `proofread-touyou`、新規執筆・大幅なリライトは `write-touyou`。
 - 新規 PR レビューと修正は `pr-review-loop`、過去の指摘への対応確認は `review-followup`、bot PR の一括判定は `ai-bot-pr-review`。
 - 複数視点の独立レビューは `parallel-review-harness`、数値の採点・比較は `code-quality-scorer`。
+- Apple のアプリを新しく作るのは `apple-app-setup`、既にある iOS アプリに macOS 版を足すのは `ios-to-macos-port`。
 - コードを書く・PR を作るときのコメントの既定と、本人レビュー向け PR の判定・図解は `minimal-comments`。
 
 PR・チケット系の既存 `.claude/<skill>.local.md` は Claude Code / Codex 共通で使う。設定の完全版は各スキルの `references/configuration.md`、実行判断は `SKILL.md` を正本とする。投稿・push・マージ等はユーザーの依頼で許可された範囲に従い、設定例だけで権限を広げない。

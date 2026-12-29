@@ -1,10 +1,10 @@
 ---
 name: apple-app-setup
-description: 新しい Apple プラットフォームのアプリ（iOS / iPadOS / macOS / visionOS、iPhone Duo を含む）を、App Intents 中心設計で立ち上げる。構想の聞き取りから、App Intents の設計、Xcode プロジェクトとローカル SPM のひな形、エージェント向けの規約、検証と配信の段取りまでを行う。「新しい iOS アプリを作りたい」「Apple のアプリのひな形を作って」「アプリをセットアップして」「プロジェクトの初期構成を決めたい」「Duo にも対応したアプリを新規で」に使う。既存アプリへの App Intents の後付けだけなら app-intents-centric-design、既存アプリの Duo・リサイズ対応だけなら Apple の app-resizability を使う。
+description: 新しい Apple プラットフォームのアプリ（iOS / iPadOS / macOS / visionOS、iPhone Duo を含む）を、App Intents 中心設計で立ち上げる。構想の聞き取りから、App Intents の設計、Xcode プロジェクトとローカル SPM のひな形、エージェント向けの規約、検証と配信の段取りまでを行う。「新しい iOS アプリを作りたい」「Apple のアプリのひな形を作って」「アプリをセットアップして」「プロジェクトの初期構成を決めたい」「Duo にも対応したアプリを新規で」に使う。既存アプリへの App Intents の後付けだけなら app-intents-centric-design、既存アプリの Duo・リサイズ対応だけなら Apple の app-resizability、既存の iOS アプリを macOS にも出すなら ios-to-macos-port を使う。
 license: MIT
 metadata:
   author: touyou
-  version: "0.10.1"
+  version: "0.10.2"
 ---
 
 # apple-app-setup
@@ -173,6 +173,7 @@ Duo の開閉は Xcode 27 ではシミュレータでも手で切り替えるし
 
 ## やらないこと
 
+- 既にある iOS アプリに macOS 版を足すこと。進め方と、タッチ前提の画面の直し方は `ios-to-macos-port`
 - 既存プロジェクトの移行（このスキルは新規の立ち上げ用。既存の `project.pbxproj` は Xcode 27.2 の
   `xcodebuild -convert-project "Xcode Project"` で変換でき、IntentTodo の devlog に等価性の確かめ方がある）
 - Apple のスキルの中身の複製。振り分け先の名前と、補足だけを書く
