@@ -93,6 +93,9 @@
 - **ウィジェットや URL スキームのリンクを開くたびに、窓が増える** → 受け取ると宣言したシーンが無いと、SwiftUI はリンクごとに新しい窓を作る →
   `WindowGroup` の中身に `.handlesExternalEvents(preferring: ["*"], allowing: ["*"])` を付けて、開いている窓で受ける。窓を全部閉じたあとや最小化中でも 1 枚だけ開く
 
+- **3 列の `NavigationSplitView` で、検索欄を × で消しても一覧が絞り込まれたまま** → `.searchable` をまん中の列の中身に付けていた。2 列のときは起きない →
+  Apple の 3 列の例と同じく、`NavigationSplitView` 自体に付ける。欄の場所（右上）は変わらない
+
 - **コピーした秘密の URL がクリップボードに残り続ける** → `NSPasteboard` には `UIPasteboard` の `.expirationDate` にあたるものが無い →
   `prepareForNewContents(with: .currentHostOnly)` でほかの端末への共有を止め、時間がたったら `changeCount` がコピー時と同じときだけ消す。その前にアプリを終了すると残る
 - **新しい操作（ドラッグでの移動など）で確認が抜ける** → iOS の画面側が出していた確認を通らない → 同じことをする既存の画面が出す確認・注意を全部並べて比べる。「元に戻す」にも同じ確認が要る。サーバーの事前確認が全部を返しているとは限らない
