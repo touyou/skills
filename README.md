@@ -62,7 +62,7 @@ Codex 側はプラグインを 1 つ (`touyou-skills`) に集約してあり、�
 - 最小限の文章校正は `proofread-touyou`、新規執筆・大幅なリライトは `write-touyou`。
 - 新規 PR レビューと修正は `pr-review-loop`、過去の指摘への対応確認は `review-followup`、bot PR の一括判定は `ai-bot-pr-review`。
 - 複数視点の独立レビューは `parallel-review-harness`、数値の採点・比較は `code-quality-scorer`。
-- Apple のアプリを新しく作るのは `apple-app-setup`、既にある iOS アプリに macOS 版を足すのは `ios-to-macos-port`。
+- Apple のアプリを新しく作るのは `apple-app-setup`、既にある iOS アプリに macOS 版を足す・移したあとの Mac 版を見直すのは `ios-to-macos-port`。
 - コードを書く・PR を作るときのコメントの既定と、本人レビュー向け PR の判定・図解は `minimal-comments`。
 
 PR・チケット系の既存 `.claude/<skill>.local.md` は Claude Code / Codex 共通で使う。設定の完全版は各スキルの `references/configuration.md`、実行判断は `SKILL.md` を正本とする。投稿・push・マージ等はユーザーの依頼で許可された範囲に従い、設定例だけで権限を広げない。

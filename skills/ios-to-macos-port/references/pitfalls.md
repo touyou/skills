@@ -80,8 +80,8 @@
 ## システムとのやりとり
 
 - **サイトのリンク（ユニバーサルリンク）でアプリは前に出るが、ページが開かない** → macOS では `onOpenURL` に届かず、ユーザーアクティビティとして来た。
-  Apple の文書は macOS でも `onOpenURL` に届くと書いているので、版によって変わりうる。今の版でリンクを開いて症状を見てから当てる → 両方で受ける。
-  ウィジェットや URL スキームのリンクは `onOpenURL` に来るので、片方には寄せない
+  Apple の文書は macOS でも `onOpenURL` に届くと書いているので、版によって変わりうる。今の版でリンクを開いて症状を見てから当てる → どちらで届いても開けるように両方で受ける。
+  ログインのような 1 回きりのリンクは、両方に届いても 2 回使わないかを見る
 
   ```swift
   .onOpenURL { open($0) }
@@ -90,8 +90,8 @@
   #endif
   ```
 
-- **ウィジェットや URL スキームのリンクを開くたびに、窓が増える** → 受け取ると宣言したシーンが無いと、SwiftUI はリンクごとに新しい窓を作る `[docs]` →
-  `WindowGroup` の中身に `.handlesExternalEvents(preferring: ["*"], allowing: ["*"])` を付けて、開いている窓で受ける。メインの窓が 1 枚前提なら `Window` にする
+- **ウィジェットや URL スキームのリンクを開くたびに、窓が増える** → 受け取ると宣言したシーンが無いと、SwiftUI はリンクごとに新しい窓を作る →
+  `WindowGroup` の中身に `.handlesExternalEvents(preferring: ["*"], allowing: ["*"])` を付けて、開いている窓で受ける `[docs]`
 
 - **コピーした秘密の URL がクリップボードに残り続ける** → `NSPasteboard` には `UIPasteboard` の `.expirationDate` にあたるものが無い →
   `prepareForNewContents(with: .currentHostOnly)` でほかの端末への共有を止め、時間がたったら `changeCount` がコピー時と同じときだけ消す。その前にアプリを終了すると残る
