@@ -3,6 +3,7 @@
 iOS のアプリを macOS（ネイティブ。Catalyst ではない）と visionOS にも出すときに踏んだこと。
 出典は GRAPHICA（iOS / macOS / visionOS の 3 scheme、2026-06〜10）。ビルドの確かめ方は
 [verification.md](verification.md)、提出で弾かれるものは [xcode-cloud.md](xcode-cloud.md)。
+既にある iOS アプリに macOS 版を足すときの進め方・操作の置き換え・ドラッグやサイドバーの落とし穴は、`ios-to-macos-port` にある。
 
 ## 最初に決めること
 
