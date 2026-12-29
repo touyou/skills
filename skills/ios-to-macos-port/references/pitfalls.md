@@ -91,7 +91,7 @@
   ```
 
 - **ウィジェットや URL スキームのリンクを開くたびに、窓が増える** → 受け取ると宣言したシーンが無いと、SwiftUI はリンクごとに新しい窓を作る →
-  `WindowGroup` の中身に `.handlesExternalEvents(preferring: ["*"], allowing: ["*"])` を付けて、開いている窓で受ける `[docs]`
+  `WindowGroup` の中身に `.handlesExternalEvents(preferring: ["*"], allowing: ["*"])` を付けて、開いている窓で受ける。窓を全部閉じたあとや最小化中でも 1 枚だけ開く
 
 - **コピーした秘密の URL がクリップボードに残り続ける** → `NSPasteboard` には `UIPasteboard` の `.expirationDate` にあたるものが無い →
   `prepareForNewContents(with: .currentHostOnly)` でほかの端末への共有を止め、時間がたったら `changeCount` がコピー時と同じときだけ消す。その前にアプリを終了すると残る
