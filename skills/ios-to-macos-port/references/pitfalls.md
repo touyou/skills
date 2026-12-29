@@ -1,6 +1,6 @@
 # 症状から引く落とし穴
 
-どれも `[measured]`。症状 → 原因 → 効いた直し方の順。
+症状 → 原因 → 直し方の順。印の無いものはどれも `[measured]` で、`[docs]` は Apple の文書に書かれていること（2026-12-29 に確認）。
 
 - [サイドバーの出し入れとツールバー](#サイドバーの出し入れとツールバー)
 - [ドラッグ・クリック・キー](#ドラッグクリックキー)
@@ -79,7 +79,9 @@
 
 ## システムとのやりとり
 
-- **サイトのリンク（ユニバーサルリンク）でアプリは前に出るが、ページが開かない** → macOS では `onOpenURL` に届かず、ユーザーアクティビティとして来る → 両方で受ける
+- **サイトのリンク（ユニバーサルリンク）でアプリは前に出るが、ページが開かない** → macOS では `onOpenURL` に届かず、ユーザーアクティビティとして来た。
+  Apple の文書は macOS でも `onOpenURL` に届くと書いているので、版によって変わりうる。今の版でリンクを開いて症状を見てから当てる → 両方で受ける。
+  ウィジェットや URL スキームのリンクは `onOpenURL` に来るので、片方には寄せない
 
   ```swift
   .onOpenURL { open($0) }
@@ -87,6 +89,9 @@
   .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { if let url = $0.webpageURL { open(url) } }
   #endif
   ```
+
+- **ウィジェットや URL スキームのリンクを開くたびに、窓が増える** → 受け取ると宣言したシーンが無いと、SwiftUI はリンクごとに新しい窓を作る `[docs]` →
+  `WindowGroup` の中身に `.handlesExternalEvents(preferring: ["*"], allowing: ["*"])` を付けて、開いている窓で受ける。メインの窓が 1 枚前提なら `Window` にする
 
 - **コピーした秘密の URL がクリップボードに残り続ける** → `NSPasteboard` には `UIPasteboard` の `.expirationDate` にあたるものが無い →
   `prepareForNewContents(with: .currentHostOnly)` でほかの端末への共有を止め、時間がたったら `changeCount` がコピー時と同じときだけ消す。その前にアプリを終了すると残る
