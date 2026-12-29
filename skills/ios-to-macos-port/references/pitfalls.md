@@ -59,11 +59,11 @@
 - **`WKWebView` の埋め込みの上でスクロールが止まる** → macOS の `WKWebView` はホイールを全部 Web 側へ送る → 中身の高さに合わせて広げた埋め込みなら、
   サブクラスの `scrollWheel(with:)` で外側のスクロールビューに渡す。埋め込みの中のスクロールは効かなくなる
 - **`scrollPosition` で `List` の位置を戻せない** → Mac では `List` が動かない → `enclosingScrollView` を直接動かす。行は数コマかけて入るので、中身の高さが足りるまで待ってから戻す。利用者がスクロールしたらやめる
-- **全部の列が入っているのに、横のスクロールバーが出る** → 入りきるときは `scrollDisabled` と `scrollIndicators(.hidden)` にする
+- **全部の列が入っているのに、横のスクロールバーが出る** → 横だけにスクロールする `ScrollView` なら、入りきるときに `scrollDisabled` と `scrollIndicators(.hidden)` を当てる。縦にもスクロールするものに当てると、縦も止まる
 
 ## 大きさと配置
 
-- **シートが小さくつぶれる** → Mac のシートは中身の最小の大きさになり、`List` や `ScrollView` は 0 まで縮む → 共通の画面のシート全部に `frame(minWidth:idealWidth:minHeight:idealHeight:)` を当てる
+- **シートが小さくつぶれる** → Mac のシートは中身の最小の大きさになり、`List` や `ScrollView` は 0 まで縮む → Mac のときだけ、共通の画面のシート全部に `frame(minWidth:idealWidth:minHeight:idealHeight:)` を当てる
 - **`Menu` のボタンが横に広がる・灰色のポップアップになる** → Mac の `Menu` は渡された幅を埋める → `.menuStyle(.button)`・`.menuIndicator(.hidden)`・`.fixedSize()`
 - **コンテンツを読み込むと、窓の高さが勝手に伸びる** → 読み込み中の見本の理想の高さに、窓が引っぱられる → 見本を `frame(minHeight: 0, maxHeight: .infinity, alignment: .top)` で受ける。`minHeight: 0` が無いと、中身の高さが窓の最小の高さになる
 - **横に広げた部品が、窓の幅を変えるたびにずれていく** → 自分が広げた分を含む枠を測り、二重に足している → 広げる前の列の枠を基準にする
