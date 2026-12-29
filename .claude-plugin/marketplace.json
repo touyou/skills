@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "touyou's personal collection of Claude Code skills",
-    "version": "0.15.1"
+    "version": "0.15.2"
   },
   "plugins": [
     {
@@ -54,7 +54,7 @@
     },
     {
       "name": "meta-pack",
-      "description": "touyou/skills 自体の運用・拡充と、AI エージェントハーネスの自己改善を支援するスキル群。実プロジェクトで磨いたハーネス (CLAUDE.md/AGENTS.md、hooks、自動化スクリプト等) から汎用化できるパターンを見つけて touyou/skills への GitHub Issue として起票する harness-intake と、セッション失敗・PR 指摘の繰り返しから恒久ルール候補を掘り起こす retrospective。",
+      "description": "touyou/skills 自体の運用・拡充と、AI エージェントハーネスの自己改善を支援するスキル群。実プロジェクトで磨いたハーネス (CLAUDE.md/AGENTS.md、hooks、自動化スクリプト等) から汎用化できるパターンを見つけて touyou/skills への GitHub Issue として起票する harness-intake と、セッション失敗・PR 指摘の繰り返しから、機械で防ぐものと恒久ルールにするものの候補を掘り起こす retrospective。",
       "source": "./",
       "strict": false,
       "skills": [
