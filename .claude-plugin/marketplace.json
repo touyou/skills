@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "touyou's personal collection of Claude Code skills",
-    "version": "0.16.1"
+    "version": "0.17.0"
   },
   "plugins": [
     {
@@ -64,11 +64,12 @@
     },
     {
       "name": "store-pack",
-      "description": "アプリストア掲載物の制作スキル。撮影済みのスクリーンショットから、見出し・背景・端末の枠・拡大カードを付けた App Store / Google Play 用の画像を JSON 設定 1 枚で一括生成する。",
+      "description": "アプリストア掲載物の制作と運用のスキル。撮影済みのスクリーンショットから、見出し・背景・端末の枠・拡大カードを付けた App Store / Google Play 用の画像を JSON 設定 1 枚で一括生成する。掲載文の字数と訳し漏れの確認、訳す文言の書き出しと書き戻し、言語ごとの撮影、App Store Connect との差分と反映を、全アプリ共通のスクリプトで回す。",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/store-screenshot-composer"
+        "./skills/store-screenshot-composer",
+        "./skills/store-pipeline"
       ]
     },
     {

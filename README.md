@@ -49,6 +49,7 @@ Codex 側はプラグインを 1 つ (`touyou-skills`) に集約してあり、�
 | `meta-pack` | `touyou-skills` | [`harness-intake`](./skills/harness-intake/SKILL.md) | 実プロジェクトで磨いた AI エージェントハーネスの汎用パターンを、touyou/skills への GitHub Issue として起票する |
 | `meta-pack` | `touyou-skills` | [`retrospective`](./skills/retrospective/SKILL.md) | セッション失敗と PR 指摘の「繰り返し」と、やりすぎを生むルールを掘り起こし、型・lint・CI・テスト / AGENTS.md / スキル / memory に足す・直す・外す候補として提示する |
 | `store-pack` | `touyou-skills` | [`store-screenshot-composer`](./skills/store-screenshot-composer/SKILL.md) | 撮影済みのスクショに見出し・背景・端末の枠・拡大カードを付けて、App Store / Google Play 用の画像を JSON 設定から全ロケール・全サイズ一括で作る |
+| `store-pack` | `touyou-skills` | [`store-pipeline`](./skills/store-pipeline/SKILL.md) | 掲載文の字数・訳し漏れ・差し込み記号の確認（CI からも呼べる）、訳す文言の書き出しと書き戻し、全言語の撮影、App Store Connect との差分と反映。言語やアプリが増えて、同じ確認や作業をくり返すようになったときに使う |
 | `security-pack` | `touyou-skills` | [`security-watch-setup`](./skills/security-watch-setup/SKILL.md) | 自分の PC と手元のリポジトリに対する定期の脆弱性チェックを、エージェント・OS・シェル・PR を出してよい範囲に合わせて組み立て、定期タスク / launchd / cron などに登録する |
 | `perf-pack` | `touyou-skills` | [`autonomous-perf-loop`](./skills/autonomous-perf-loop/SKILL.md) | 性能改善を「点数を決める → 1 つだけ変える → 計測 → 採用か差し戻し」のループで長時間まわす。整合性チェックに落ちたら 0 点、計測は本番以外、採用前にセキュリティだけのレビュー |
 | `apple-app-pack` | `touyou-skills` | [`apple-app-setup`](./skills/apple-app-setup/SKILL.md) | 新しい Apple プラットフォームのアプリを App Intents 中心設計で立ち上げる。構想の聞き取り、App Intents の設計、ひな形の書き出し、エージェント向けの規約、検証と配信の段取りまで |

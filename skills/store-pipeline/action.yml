@@ -1,0 +1,13 @@
+name: Store text check
+description: App Store / Google Play の文の字数と、String Catalog の訳し漏れ・差し込み記号を見る
+inputs:
+  base:
+    description: 原文だけ変わった訳を探すときの比較元。checkout の fetch-depth を 2 にした PR なら HEAD^1
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+      run: python3 "$GITHUB_ACTION_PATH/scripts/store.py" check ${BASE:+--base "$BASE"}

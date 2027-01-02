@@ -77,6 +77,17 @@ FONT_CANDIDATES = {
     ],
 }
 
+# A Japanese face has no Hangul, no Polish or Turkish letters, and draws Chinese with Japanese
+# shapes, so these languages get their own Noto Sans. `fetch_fonts.sh ko pl` puts them in the
+# cache folder; the two lists have to match.
+LOCALE_FONTS = {
+    "ko": "NotoSansKR[wght].ttf",
+    "zh-Hans": "NotoSansSC[wght].ttf",
+    "zh-Hant": "NotoSansTC[wght].ttf",
+    "th": "NotoSansThai[wdth,wght].ttf",
+    **dict.fromkeys(["pl", "cs", "sk", "hu", "ro", "hr", "tr", "vi", "ru", "uk", "el"], "NotoSans[wdth,wght].ttf"),
+}
+
 # Starting points matching the touyou.dev app pages and their OG images: a near-white or
 # near-black ground, a heavy #1d1d1f headline, muted grey supporting text, soft shadows.
 THEMES = {
@@ -139,20 +150,22 @@ def localized(value, locale):
     return value.get(locale) or value.get(locale.split("-")[0]) or value.get("default")
 
 
-def find_font(explicit, weight):
+def find_font(explicit, weight, locale=None):
     """A (path, weight) pair. `weight` is None for a static font file.
 
     `explicit` is a path, or {"path": ..., "weight": 800} to pick a weight of a variable font.
     """
     if isinstance(explicit, dict):
         explicit = (explicit["path"], explicit.get("weight"))
-    for entry in ([explicit] if explicit else []) + FONT_CANDIDATES[weight]:
+    own = LOCALE_FONTS.get(locale)
+    candidates = [(FONT_CACHE / own, {"bold": 700, "regular": 400}[weight])] if own else FONT_CANDIDATES[weight]
+    for entry in ([explicit] if explicit else []) + candidates:
         path, wght = entry if isinstance(entry, tuple) else (entry, None)
         path = pathlib.Path(path).expanduser()
         if path.exists():
             return str(path), wght
     sys.exit(
-        f"no {weight} font found. Run scripts/fetch_fonts.sh, or set fonts.{weight} in the config "
+        f"no {weight} font found for {locale or 'this language'}. Run scripts/fetch_fonts.sh{' ' + locale if own else ''}, or set fonts.{weight} in the config "
         "(any .ttf/.otf/.ttc that covers the languages you use)."
     )
 
@@ -174,8 +187,15 @@ def fake_bold(fonts):
     return fonts["bold"][0] == fonts["regular"][0] and fonts["bold"][1] is None
 
 
+def missing_glyphs(text, font):
+    """Characters the font would draw as an empty box."""
+    blank = bytes(font.getmask("\U0010FFFF"))
+    return sorted({ch for ch in text if not ch.isspace() and bytes(font.getmask(ch)) == blank})
+
+
 def is_wide(ch):
-    return unicodedata.east_asian_width(ch) in ("W", "F")
+    """Characters a line may break next to. Korean is wide too, but breaks at its spaces."""
+    return unicodedata.east_asian_width(ch) in ("W", "F") and not "\uac00" <= ch <= "\ud7a3"
 
 
 def tokens(text):
@@ -607,7 +627,12 @@ def main():
 
     for locale in locales:
         lf = fonts_cfg.get(locale, fonts_cfg)
-        fonts = {"bold": find_font(lf.get("bold"), "bold"), "regular": find_font(lf.get("regular"), "regular")}
+        fonts = {weight: find_font(lf.get(weight), weight, locale) for weight in ("bold", "regular")}
+        for field, weight in (("title", "bold"), ("subtitle", "regular")):
+            words = "".join(localized(shot.get(field), locale) or "" for st in sets for shot in st["shots"])
+            boxes = missing_glyphs(words, load_font(fonts[weight], 40))
+            if boxes:
+                sys.exit(f"{fonts[weight][0]} cannot draw the {locale} {field}: {''.join(boxes)}. Set fonts.{locale}.{weight} in the config.")
         for st in sets:
             theme = st.get("style", {}).get("theme") or cfg.get("style", {}).get("theme")
             style = {**DEFAULTS, **THEMES.get(theme, {}), **cfg.get("style", {}), **st.get("style", {})}

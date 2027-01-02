@@ -147,6 +147,7 @@ python3 <skill>/scripts/compose.py store_frames.json --set iphone       # セッ
 python3 <skill>/scripts/compose.py store_frames.json --sheet            # 出力フォルダに _overview.png も書く
 python3 <skill>/scripts/compose.py store_frames.json --placeholder      # 素のスクショ無しで配置だけ確かめる
 <skill>/scripts/fetch_fonts.sh                                         # Noto Sans JP を取ってくる（Mac 以外で LP と同じ書体にするとき）
+<skill>/scripts/fetch_fonts.sh ko zh-Hant                              # その言語の Noto Sans を取ってくる（Mac でも要る）
 ```
 
 素のスクショが欠けていると、作れた分を書き出したうえで欠けたパスを列挙して終了コード 1 で終わる。

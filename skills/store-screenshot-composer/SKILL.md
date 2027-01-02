@@ -4,7 +4,7 @@ description: App Store / Google Play 用のスクリーンショット画像を�
 license: MIT
 metadata:
   author: touyou
-  version: "0.4.1"
+  version: "0.5.0"
 ---
 
 # store-screenshot-composer
@@ -32,14 +32,14 @@ touyou のアプリで紹介ページ（touyou.dev）があるものは Web の�
 
 ## 素のスクショに枠と見出しを付ける
 
-1. **素のスクショの置き場を確かめる**。撮影スクリプトがあるリポジトリ（例: `<アプリのリポ>/scripts/capture_screenshots.sh` の出力 `Screenshots/<platform>/<locale>/`）はそれを使う。無ければ先に撮影を用意する（このスキルの範囲外。Apple のアプリの撮り方と落とし穴は apple-app-setup の `references/screenshot-capture.md`）。横向きで撮った素のスクショは `rotate_input` で回して使う
+1. **素のスクショの置き場を確かめる**。撮影スクリプトがあるリポジトリ（例: `<アプリのリポ>/scripts/capture_screenshots.sh` の出力 `Screenshots/<platform>/<locale>/`）はそれを使う。言語ごとに撮るのは `store-pipeline` の `capture`。無ければ先に撮影を用意する（このスキルの範囲外。Apple のアプリの撮り方と落とし穴は apple-app-setup の `references/screenshot-capture.md`）。横向きで撮った素のスクショは `rotate_input` で回して使う
 2. **設定ファイルを書く**。アプリのリポジトリの `<アプリのリポ>/scripts/store_frames.json` などに置き、パスはその設定ファイルからの相対で書く。雛形は [examples/store_frames.json](examples/store_frames.json)、全項目は [references/config.md](references/config.md)
 3. **見出しを決める**。1 枚 1 メッセージ。画面の説明（「一覧画面」）ではなく、使う人が得るもの（「話しかけるだけで片づく」）を書く。ストアの説明文・プロモーションテキストから拾うと文言がぶれない。ja は 14 字前後、en は 5 語前後に収まると 2 行に入る
 4. **レイアウトだけ先に確認する**: `python3 <このスキルのフォルダ>/scripts/compose.py <config> --placeholder --sheet`。素のスクショが無くても枠と文字の収まりが見られる。スクリプトはアプリのリポジトリにコピーせず、このスキルの中のものを呼ぶ
 5. **本番を作る**: `python3 <このスキルのフォルダ>/scripts/compose.py <config> --sheet`。各出力フォルダの `_overview.png` で並びを確認し、ユーザーに見せる
 6. `output` には gitignore 済みの場所を指定する（無ければ `.gitignore` に足す。素のスクショと同じ扱い）。設定ファイルだけをコミットする
 
-ストアへのアップロード（`asc screenshots upload` など）と審査提出はユーザーの OK を取ってから。
+ストアへのアップロード（`store-pipeline` の `push`。差分を見てから入れる）と審査提出はユーザーの OK を取ってから。
 
 ## touyou のアプリなら touyou.dev の型に合わせる
 
@@ -76,6 +76,7 @@ touyou の個人アプリは、ポートフォリオの紹介ページと OG 画
 - **ASC はアルファ付き PNG を受け付けない**。スクリプトは RGB で書き出す
 - **寸法は ASC の枠ごとに固定**。`preset` を使うと受け付けられる寸法になる（一覧は config.md）。キャンバスと素のスクショの寸法は一致しなくてよい（端末は `device_width` で縮める）
 - **書体は環境で変わる**。macOS ではヒラギノ（W6 / W3）、それ以外では `fetch_fonts.sh` で入れた Noto Sans JP（700 / 400）を使う。どちらも touyou.dev の LP がその環境で使う書体。何も見つからないと太字の無い書体を縁取りで太らせて代用するので、見本にしか使わない。別の書体は `fonts` で明示する（可変フォントは `{"path": ..., "weight": 800}`）
+- **韓国語・中国語・ポーランド語などは日本語の書体では描けない**。先に `scripts/fetch_fonts.sh ko zh-Hant` のように、その言語の Noto Sans を入れる。描けない文字が 1 つでもあれば、豆腐のまま書き出さずに止まる
 - **`panorama` で画像をまたがせたら、端に細く切れ端が残っていないか `_overview.png` で見る**。傾けた端末の角や影だけが隣に数ピクセル入ると汚れに見える
 - **iPad と iPhone で同じ見出しを使うと iPad で文字が小さく見える**ことがある。`sets[].style.title_size` で上書きする
 - 価格・日付・個人名が写る画面は、撮影側のフィクスチャで実際の値に揃えておく（ストアの価格とずれた画像は審査で引っかかる）
