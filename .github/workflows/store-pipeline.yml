@@ -1,0 +1,23 @@
+name: store-pipeline
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/store-pipeline/**", ".github/workflows/store-pipeline.yml"]
+  pull_request:
+    paths: ["skills/store-pipeline/**", ".github/workflows/store-pipeline.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      # Mac の /usr/bin/python3 と同じ版
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.9"
+      - run: python3 -m unittest discover -s skills/store-pipeline/tests

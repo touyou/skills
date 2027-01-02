@@ -6,7 +6,7 @@ Vision Pro / Mac × ja / en）を作ったときに踏んだもの `[measured]`�
 
 ## 形
 
-- 撮影は XCUITest で行い、`.xcresult` の attachment を取り出して `Screenshots/<platform>/<locale>/NN-name.png` に置く（gitignore）
+- 撮影は XCUITest で行い、`.xcresult` の attachment を取り出して（言語と端末ごとに回すのは `store-pipeline` の `capture`） `Screenshots/<platform>/<locale>/NN-name.png` に置く（gitignore）
 - 例外は visionOS（下の表）。Duo の閉じた状態は手で切り替える（[iphone-duo.md](iphone-duo.md)）
 - 画面は起動引数で選ぶ（`-uitest-screenshot-screen detail`）。画面ごとに起動し直して 1 枚ずつ撮ると、
   タップで遷移できないプラットフォーム（visionOS の simctl、macOS の畳まれた行）でも同じ仕組みで撮れる
