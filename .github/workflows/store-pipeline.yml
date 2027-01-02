@@ -12,11 +12,11 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      # Mac の /usr/bin/python3 と同じ版
+      # Mac の /usr/bin/python3 と同じ版。ubuntu-latest (26.04) には 3.9 が無い
       - uses: actions/setup-python@v6
         with:
           python-version: "3.9"
