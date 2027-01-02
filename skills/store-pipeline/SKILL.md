@@ -4,7 +4,7 @@ description: App Store の掲載文、アプリの訳、スクリーンショッ
 license: MIT
 metadata:
   author: touyou
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # store-pipeline
@@ -39,7 +39,7 @@ metadata:
 ## 版を上げる
 
 1. `store.py next-version 1.5.0`。掲載文が全部の言語で写り、更新文だけが空く
-2. 更新文を書いて訳す。説明文やキーワードも変えたら、ほかの言語も
+2. 更新文を書いて訳す。英語の用語は直訳せず、利用者がふだん使う呼び名で書く（「今回の版」ではなく「今回のバージョン」）。説明文やキーワードも変えたら、ほかの言語も
 3. アプリの原文も変わっているので `store.py export <言語> --since <前の版のコミット>` を言語ごとに。原文だけ変わって訳が前のままの物も、いまの訳（`current`）と一緒に出る
 4. `store.py check --base <前の版のコミット>`
 
